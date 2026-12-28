@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DFP40443: Ujian API</title>
+</head>
+<body>
+    <h1>Ujian API</h1>
+    <button type="button" id="btnCheck">Semak Pelayan</button>
+    <p id="result">Belum disemak.</p>
+    <script>
+    // Tak segerak: halaman tidak dimuat semula | Asynchronous: the page does not reload
+    document.getElementById('btnCheck').addEventListener('click', async function() {
+        const result = document.getElementById('result');
+        try {
+            const response = await fetch('api_test.php');
+            const data = await response.json();
+            result.textContent = `${data.message} PHP ${data.server.php}, ${data.time}`;
+        } catch (error) {
+            result.textContent = 'Gagal. Semak Apache dan guna http://localhost.';
+        }
+    });
+    </script>
+</body>
+</html>
